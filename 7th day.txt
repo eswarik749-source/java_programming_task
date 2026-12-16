@@ -1,0 +1,176 @@
+// Online Java Compiler (Editor)
+// Write and run Java online using this editor.
+import java.util.*;
+class Main {   
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.println("Enter a num:");
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        System.out.println("Enter arr:");
+        for(int i=0;i<n;i++)
+           arr[i]=sc.nextInt();
+        System.out.println("Enter lucky number:");
+        int l=sc.nextInt();
+        int sum=0;
+        for(int i=0;i<n;i++){
+           if(arr[i]%10==l)
+               sum=sum+arr[i];
+        }
+                System.out.println("sum of lucky number"+sum);
+
+}
+}
+
+op:
+Enter a num:
+3
+Enter arr:
+23
+24
+5
+Enter lucky number:
+2
+sum of lucky number0
+
+
+
+// Online Java Compiler (Editor)
+// Write and run Java online using this editor.
+import java.util.*;
+class Main {   
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.println("Enter a num:");
+        int n=sc.nextInt();
+        System.out.println("Enter arr:");
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+        arr[i]=sc.nextInt();
+        System.out.println("Enter lucky number:");
+        int l=sc.nextInt();
+        int sum=0;
+        for(int i=0;i<n;i++){
+            int num=arr[i];
+            while(num>0){
+                if(num%10==l){
+                    sum=sum+arr[i];
+                    break;
+                }
+                num=num/10;
+                
+            }
+
+            
+        }
+    System.out.println("sum of lucky number"+sum);
+
+}
+}
+
+
+op:
+
+
+
+Enter a num:
+3
+Enter arr:
+23
+32
+11
+Enter lucky number:
+3
+sum of lucky number55
+
+
+3.max and min
+// Online Java Compiler (Editor)
+// Write and run Java online using this editor.
+import java.util.*;
+class Main {   
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.println("Enter a num:");
+        int n=sc.nextInt();
+        System.out.println("Enter arr:");
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+        arr[i]=sc.nextInt();
+       int max=arr[0];
+        int min=arr[0];
+        for(int i=0;i<n;i++){
+             int num=arr[i];
+            if(num>max)
+                max=num;
+            if(num<min)
+                min=num;
+        }
+
+        System.out.println("max:"+max);
+        System.out.println("min:"+min);
+                
+            }
+
+            
+}
+
+op:
+
+Enter a num:
+3
+Enter arr:
+-3
+-4
+-5
+max:-3
+min:-5
+
+second max:
+
+// Online Java Compiler (Editor)
+// Write and run Java online using this editor.
+import java.util.*;
+class Main {   
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.println("Enter a num:");
+        int n=sc.nextInt();
+        System.out.println("Enter arr:");
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+        arr[i]=sc.nextInt();
+       int max=arr[0];
+        int max2=arr[0];
+        for(int i=0;i<n;i++){
+             int num=arr[i];
+            if(num>max)
+                max=max2;
+            if(num>max2)
+                max2=num;
+        }
+
+        
+         System.out.println("first max:"+max2);
+        System.out.println("second max:"+max);
+    
+                
+            }
+
+            
+}
+op:
+
+Enter a num:
+5
+Enter arr:
+-10
+-6
+-8
+-3
+-2
+first max:-2
+second max:-3
+
+
+
