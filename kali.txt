@@ -1,0 +1,334 @@
+The Dividing Competition
+
+Problem Statement:
+
+During a mathematics competition, teacher Mrs. Lakshmi gives two students, Karthik and Naveen, a pair of numbers. She asks them to find out whether the first number can be divided evenly by the second number.
+
+However, she introduces an additional challenge. If the first number is divisible by the second number, they must also determine whether the quotient is even or odd.
+
+Karthik decides to write a Java program that performs both operations automatically.
+
+Given two integers, help Karthik display whether the division is possible without a remainder and classify the resulting quotient.
+
+Sample Input 1:
+
+20 5
+
+Sample Output 1:
+
+Divisible
+
+Quotient: 4
+
+Even Quotient
+
+Sample Input 2:
+
+21 3
+
+Sample Output 2:
+
+Divisible
+
+Quotient: 7
+
+Odd Quotient
+
+Sample Input 3:
+
+22 5
+
+Sample Output 3:
+
+Not Divisible
+
+Constraints:
+
+    1 ≤ A, B ≤ 100000
+
+    The second number must not be zero.
+
+    Use modulus and conditional statements.
+
+ nested if problem scenario task 
+import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+
+        if (b != 0 && a % b == 0) {
+            System.out.println("Divisible");
+            int q = a / b;
+            
+            if (q % 2 == 0) {
+                System.out.println("Even quotient " + q);
+            } else {
+                System.out.println("Odd quotient " + q);
+            }
+        }
+        sc.close();
+    }
+}
+
+
+
+A shopping mall named Royal Trends is organizing a grand shopping festival during the holiday season. The management announces that customers will receive discounts based on the total amount of their purchases. Customers purchasing products worth less than ₹1,000 will not receive any discount. Customers spending between ₹1,000 and ₹4,999 will receive a 10% discount, while customers spending between ₹5,000 and ₹9,999 will receive a 20% discount. Customers whose purchases reach ₹10,000 or more will receive a 30% discount.
+
+A cashier named Divya is responsible for calculating the final bills, but the increasing number of customers makes manual calculations difficult. She requests the development team to create an automated billing application.
+
+Given the total purchase amount of a customer, write a Java program to calculate the discount amount and the final amount payable.
+
+Sample Input 1:
+
+800
+
+Sample Output 1:
+
+Discount: 0
+
+Final Amount: 800
+
+Sample Input 2:
+
+3000
+
+Sample Output 2:
+
+Discount: 300
+
+Final Amount: 2700
+
+Sample Input 3:
+
+12000
+
+Sample Output 3:
+
+Discount: 3600
+
+Final Amount: 8400
+
+Constraints:
+
+    0 ≤ Purchase Amount ≤ 1000000
+
+    Use conditional statements.
+
+    Calculate the discount based on the applicable purchase range.
+
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        
+        if (sc.hasNextInt()) {
+            int amount = sc.nextInt();
+            int discount = 0;
+
+            if (amount >= 10000) {
+                discount = (amount * 30) / 100;
+            } else if (amount >= 5000) {
+                discount = (amount * 20) / 100;
+            } else if (amount >= 1000) {
+                discount = (amount * 10) / 100;
+            }
+
+            int finalAmount = amount - discount;
+
+            System.out.println("Discount: " + discount);
+            System.out.println("Final Amount: " + finalAmount);
+        }
+        sc.close();
+    }
+}
+
+
+import java.util.Scanner.*;
+public class Main{
+    public static void main (String [] args)
+    {
+        int n=2,sum=10;
+        switch(n){
+            case 13:
+                sum+=5;
+                case 4:
+                sum+=4;
+                case 2:
+                sum+=9;
+                case 24:
+                sum+=8;
+            default:
+                sum=sum-5;
+            System.out.println(sum);    
+        }
+    }
+}
+
+
+
+
+import java.util.Scanner.*;
+public class Main{
+    public static void main (String [] args)
+    {
+        int i=0;
+        for(;i<5;)
+        System.out.println(++i);
+    }
+} 
+op
+
+12345
+
+
+
+do while
+import java.util.Scanner.*;
+public class Main{
+    public static void main (String [] args)
+    {
+        int i=0;
+        while(i<8)
+            {
+               do{
+                   i++;
+                    if(i==3)
+                    break;
+                   System.out.println(i);
+            }while(i<5);
+            }
+    }
+}
+op:
+12345678
+
+
+The Secret Research Laboratory
+
+Problem Statement:
+
+A research laboratory named Quantum Labs is developing a numerical verification system for its experimental equipment. Every machine receives a unique identification number, and the laboratory believes that certain numbers possess a special mathematical property.
+
+The verification system first calculates the square of the entered number. It then separates the squared result into two portions. The right-hand portion must contain the same number of digits as the original number, while the remaining digits form the left-hand portion.
+
+The system adds these two portions together. If the resulting value matches the original identification number, the equipment is classified as successfully verified.
+
+The laboratory scientist, Dr. Evelyn, asks a software engineer named Martin to implement this verification mechanism.
+
+Given a number, determine whether it satisfies the laboratory's mathematical verification rule.
+
+Sample Input 1:
+
+45
+
+Sample Output 1:
+
+Verified
+
+Sample Input 2:
+
+55
+
+Sample Output 2:
+
+Verified
+
+Sample Input 3:
+
+23
+
+Sample Output 3:
+
+Not Verified
+
+Constraints:
+
+    1 ≤ N ≤ 100000
+
+    Do not convert numbers into strings.
+
+    Use mathematical operations to separate the squared value.
+
+    Handle different digit lengths.
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt();
+        int sq = a * a;
+        int d = 1;
+        int cp = a; 
+        while (cp > 0) {
+            d = d * 10;
+            cp = cp / 10;
+        }
+        int l = sq % d;
+        int r = sq / d;
+        if ((l + r) == a) {
+            System.out.println("verified");
+        } else {
+            System.out.println("Not verified");
+        }
+    }
+}
+op:
+25
+Not verified
+
+
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+
+        while (n > 9) {
+            int sum = 0;
+            while (n > 0) {
+                sum = sum + (n % 10) * (n % 10);
+                n = n / 10;
+            }
+            n = sum;
+        }
+
+        if (n == 1 || n == 7) {
+            System.out.println("Stable");
+        } else {
+            System.out.println("Not Stable");
+        }
+
+        sc.close();
+    }
+}
+op:
+24 not stable
+
+
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        long n = sc.nextLong();
+        long count = 0;
+
+        for (long i = 1; i * i <= n; i++) {
+            System.out.print((i * i) + " ");
+            count++;
+        }
+
+        System.out.println("\nCount: " + count);
+    }
+}
+op:
+5
+1 4 
+Count: 2
